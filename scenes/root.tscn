@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://den3s0ihvwygr"]
+
+[ext_resource type="Texture2D" uid="uid://g431r85757x5" path="res://assets/my pixel art/dog/dog.png" id="1_j5px3"]
+[ext_resource type="Script" uid="uid://d4mblmk5g2ttg" path="res://scenes/root.gd" id="1_twpsu"]
+[ext_resource type="Texture2D" uid="uid://chaupiagqpip4" path="res://assets/backgrounds/3.png" id="2_jh1ax"]
+[ext_resource type="Texture2D" uid="uid://dqvq7rt87g7td" path="res://assets/my pixel art/bone.png" id="2_sqa0i"]
+[ext_resource type="FontFile" uid="uid://cpratqxwadc40" path="res://assets/Lilita_One/LilitaOne-Regular.ttf" id="3_lrqlo"]
+[ext_resource type="AudioStream" uid="uid://dvbedt7rk43h8" path="res://assets/childrens_march_theme/Children's March Theme.mp3" id="6_kycxp"]
+[ext_resource type="AudioStream" uid="uid://jps2tddcul4q" path="res://assets/audio/crunch.1.ogg" id="7_7pvxh"]
+[ext_resource type="AudioStream" uid="uid://brw6qxuoqyq8v" path="res://assets/audio/maximize_008.ogg" id="8_y3xxt"]
+[ext_resource type="AudioStream" uid="uid://bpwqd4km27gvp" path="res://assets/audio/qubodup-hover2.wav" id="9_xsp7o"]
+[ext_resource type="AudioStream" uid="uid://bq1gp63arwf8y" path="res://assets/audio/winfretless.ogg" id="10_l5cgh"]
+[ext_resource type="AudioStream" uid="uid://typj54r7bhvv" path="res://assets/audio/Dog 1.wav" id="11_l5cgh"]
+[ext_resource type="AudioStream" uid="uid://b87x673m8lop8" path="res://assets/audio/Sad Dog.wav" id="12_vgks2"]
+[ext_resource type="AudioStream" uid="uid://l5lsgvihmck7" path="res://assets/audio/pop1.wav" id="13_dylgi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jh1ax"]
+font = ExtResource("3_lrqlo")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uyrxl"]
+font = ExtResource("3_lrqlo")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ggvag"]
+bg_color = Color(0.477004, 0.60275054, 0.82059777, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uyrxl"]
+bg_color = Color(0.667625, 0.4453388, 0.34870806, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_dx8hm"]
+font = ExtResource("3_lrqlo")
+font_size = 40
+
+[node name="Root" type="Node2D" unique_id=277824014]
+script = ExtResource("1_twpsu")
+
+[node name="Picnic" type="Sprite2D" parent="." unique_id=2099031080]
+position = Vector2(578.50006, 321.49994)
+scale = Vector2(2.1927085, 2.2314816)
+texture = ExtResource("2_jh1ax")
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=703608035]
+position = Vector2(700, 325)
+rotation = 1.9006636
+texture = ExtResource("2_sqa0i")
+
+[node name="Dog" type="NinePatchRect" parent="." unique_id=1434935630]
+offset_left = 20.0
+offset_top = 215.0
+offset_right = 380.0
+offset_bottom = 423.0
+texture = ExtResource("1_j5px3")
+patch_margin_left = 120
+patch_margin_right = 210
+
+[node name="Hint" type="Label" parent="." unique_id=383039036]
+offset_left = 343.0
+offset_top = 48.0
+offset_right = 663.0
+offset_bottom = 94.0
+text = "Try 0/11   Score  10"
+label_settings = SubResource("LabelSettings_jh1ax")
+
+[node name="just some text" type="Label" parent="." unique_id=1923104131]
+offset_left = 451.0
+offset_top = 571.0
+offset_right = 753.0
+offset_bottom = 629.0
+text = "or Hold space"
+label_settings = SubResource("LabelSettings_uyrxl")
+
+[node name="Hold" type="Button" parent="." unique_id=1557917617]
+offset_left = 457.0
+offset_top = 497.0
+offset_right = 673.0
+offset_bottom = 559.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0.38039216, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_lrqlo")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ggvag")
+text = "Hold To Stretch
+"
+
+[node name="Results" type="Panel" parent="." unique_id=368408235]
+visible = false
+offset_left = 270.0
+offset_top = 260.0
+offset_right = 690.0
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uyrxl")
+
+[node name="FinalScore" type="Label" parent="Results" unique_id=791928856]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 410.0
+offset_bottom = 130.0
+text = "8 / 11 Biscuits"
+label_settings = SubResource("LabelSettings_dx8hm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="Button" parent="Results" unique_id=265771216]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 160.0
+offset_right = 320.0
+offset_bottom = 225.0
+theme_override_fonts/font = ExtResource("3_lrqlo")
+theme_override_font_sizes/font_size = 28
+text = "Play Again <3"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=317283082]
+stream = ExtResource("6_kycxp")
+volume_db = -14.182
+
+[node name="AudioEffects" type="Node" parent="." unique_id=1299068887]
+
+[node name="Crunch" type="AudioStreamPlayer" parent="AudioEffects" unique_id=1687186105]
+stream = ExtResource("7_7pvxh")
+volume_db = -14.182
+
+[node name="Stretching" type="AudioStreamPlayer" parent="AudioEffects" unique_id=349488720]
+stream = ExtResource("8_y3xxt")
+volume_db = -14.182
+
+[node name="ButtonClick" type="AudioStreamPlayer" parent="AudioEffects" unique_id=1234698086]
+stream = ExtResource("9_xsp7o")
+volume_db = -14.182
+
+[node name="ResultScreen" type="AudioStreamPlayer" parent="AudioEffects" unique_id=1526887057]
+stream = ExtResource("10_l5cgh")
+volume_db = -14.182
+
+[node name="FullScore" type="AudioStreamPlayer" parent="AudioEffects" unique_id=270623551]
+stream = ExtResource("11_l5cgh")
+volume_db = -9.64
+
+[node name="LowScore" type="AudioStreamPlayer" parent="AudioEffects" unique_id=3535143]
+stream = ExtResource("12_vgks2")
+volume_db = -9.641
+
+[node name="Missed" type="AudioStreamPlayer" parent="AudioEffects" unique_id=407451805]
+stream = ExtResource("13_dylgi")
+volume_db = -14.182
